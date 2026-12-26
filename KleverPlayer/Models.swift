@@ -33,6 +33,11 @@ struct MediaTrack: Identifiable, Equatable {
         let total = Int(duration.rounded())
         return String(format: "%d:%02d", total / 60, total % 60)
     }
+
+    var sizeText: String {
+        guard size > 0 else { return "" }
+        return ByteCountFormatter.string(fromByteCount: size, countStyle: .file)
+    }
 }
 
 enum TrackFilter: String, CaseIterable, Identifiable {
